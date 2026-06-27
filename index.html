@@ -93,6 +93,41 @@
     letter-spacing: 0.01em;
   }
 
+  /* ---------- Etiqueta de sección reutilizable ---------- */
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom: 16px;
+    padding: 0 2px;
+  }
+
+  .section-head h2{
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .text-link{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--silver);
+    background:none;
+    border:none;
+    cursor:pointer;
+    opacity: 0.7;
+    transition: opacity 0.25s var(--ease), color 0.25s var(--ease);
+  }
+
+  .text-link:hover{
+    opacity: 1;
+    color: var(--ember-bright);
+  }
+
   /* ---------- Panel de carga (taquilla) ---------- */
   .ticket-booth{
     display:flex;
@@ -171,6 +206,10 @@
     transition: opacity 0.3s var(--ease);
   }
 
+  .feedback.is-notice{
+    color: var(--gold-dim);
+  }
+
   /* ---------- Marco de proyección ---------- */
   .screen-frame{
     position: relative;
@@ -220,6 +259,7 @@
     justify-content:center;
     gap: 14px;
     color: #4a453d;
+    transition: opacity 0.3s var(--ease);
   }
 
   .screen-empty .glyph{
@@ -239,43 +279,147 @@
     color: #4a453d;
   }
 
-  /* ---------- Historial (el archivo) ---------- */
-  .archive{
+  /* ---------- Fonoteca local (audio) ---------- */
+  .fonoteca{
     margin-top: 44px;
   }
 
-  .archive-head{
-    display:flex;
-    align-items:baseline;
-    justify-content:space-between;
-    margin-bottom: 16px;
-    padding: 0 2px;
+  .fonoteca-panel{
+    background: linear-gradient(165deg, #232019, #161310 60%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,0.04);
   }
 
-  .archive-head h2{
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold-dim);
+  .dropzone{
+    border: 1.5px dashed rgba(201, 173, 111, 0.22);
+    border-radius: 12px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+    background: rgba(0,0,0,0.15);
+  }
+
+  .dropzone:hover, .dropzone:focus-visible{
+    border-color: var(--gold-dim);
+    background: rgba(140, 122, 79, 0.06);
+  }
+
+  .dropzone.is-dragover{
+    border-color: var(--gold-bright);
+    background: rgba(201, 173, 111, 0.08);
+  }
+
+  .dropzone .glyph{
+    width: 44px; height: 44px;
+    margin: 0 auto 12px;
+    border: 1.5px solid #3a352d;
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    transition: border-color 0.3s var(--ease);
+  }
+
+  .dropzone:hover .glyph, .dropzone.is-dragover .glyph{
+    border-color: var(--gold-dim);
+  }
+
+  .dropzone .glyph svg{ width:18px; height:18px; fill:#8c7a4f; }
+
+  .dropzone .dz-title{
     font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13.5px;
+    color: var(--bone);
+    letter-spacing: 0.01em;
+    margin-bottom: 4px;
   }
 
-  .archive-head .clear-link{
+  .dropzone .dz-sub{
     font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 11.5px;
-    letter-spacing: 0.04em;
-    color: var(--silver);
-    background:none;
-    border:none;
-    cursor:pointer;
-    opacity: 0.7;
-    transition: opacity 0.25s var(--ease), color 0.25s var(--ease);
+    color: #6a655b;
+    letter-spacing: 0.02em;
   }
 
-  .archive-head .clear-link:hover{
-    opacity: 1;
-    color: var(--ember-bright);
+  .dropzone input[type="file"]{
+    position: absolute;
+    width: 1px; height: 1px;
+    opacity: 0; overflow: hidden;
+    clip: rect(0,0,0,0);
+  }
+
+  .track-info{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 0 2px;
+    min-height: 20px;
+  }
+
+  .track-info .note-glyph{
+    flex-shrink:0;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold-dim));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 4px 10px -2px rgba(0,0,0,0.5);
+  }
+
+  .track-info .note-glyph svg{ width:13px; height:13px; fill:#15120f; }
+
+  .track-info .track-name{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    color: var(--bone);
+    letter-spacing: 0.01em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .track-info.is-empty .track-name{
+    color: #5c574e;
+    font-style: italic;
+  }
+
+  /* Reproductor <audio> estilizado */
+  .audio-shell{
+    margin-top: 14px;
+  }
+
+  audio{
+    width: 100%;
+    display: block;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--void);
+    border: 1px solid rgba(255,255,255,0.05);
+    /* el navegador limita cuánto puede personalizarse un <audio> nativo;
+       lo encapsulamos en una caja con la paleta del resto del sitio */
+    accent-color: var(--gold-bright);
+    filter: invert(0);
+    opacity: 0.96;
+  }
+
+  audio::-webkit-media-controls-panel{
+    background: var(--void);
+  }
+
+  audio::-webkit-media-controls-play-button,
+  audio::-webkit-media-controls-mute-button{
+    filter: invert(0.85) sepia(0.4) saturate(2) hue-rotate(0deg);
+  }
+
+  audio::-webkit-media-controls-current-time-display,
+  audio::-webkit-media-controls-time-remaining-display{
+    color: var(--bone);
+  }
+
+  /* ---------- Historial (el archivo) ---------- */
+  .archive{
+    margin-top: 44px;
   }
 
   .archive-grid{
@@ -388,7 +532,7 @@
   }
 
   /* foco visible accesible */
-  input:focus-visible, button:focus-visible, .reel:focus-visible{
+  input:focus-visible, button:focus-visible, .reel:focus-visible, .dropzone:focus-visible{
     outline: 2px solid var(--gold-bright);
     outline-offset: 2px;
   }
@@ -432,10 +576,40 @@
     </div>
   </div>
 
+  <!-- ---------- Fonoteca Local ---------- -->
+  <section class="fonoteca">
+    <div class="section-head">
+      <h2>Fonoteca local</h2>
+      <button class="text-link" id="clearAudio" type="button">Quitar pista</button>
+    </div>
+
+    <div class="fonoteca-panel">
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Seleccionar o arrastrar un archivo de audio local">
+        <div class="glyph">
+          <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+        </div>
+        <div class="dz-title">Arrastra un archivo de audio aquí</div>
+        <div class="dz-sub">o hacé clic para elegirlo desde tu equipo · MP3, WAV, OGG, M4A</div>
+        <input type="file" id="fileInput" accept="audio/*">
+      </div>
+
+      <div class="track-info is-empty" id="trackInfo">
+        <div class="note-glyph">
+          <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+        </div>
+        <div class="track-name" id="trackName">Ninguna pista cargada todavía</div>
+      </div>
+
+      <div class="audio-shell">
+        <audio id="audioPlayer" controls preload="metadata"></audio>
+      </div>
+    </div>
+  </section>
+
   <section class="archive">
-    <div class="archive-head">
+    <div class="section-head">
       <h2>Archivo reciente</h2>
-      <button class="clear-link" id="clearHistory">Vaciar archivo</button>
+      <button class="text-link" id="clearHistory" type="button">Vaciar archivo</button>
     </div>
     <div class="archive-grid" id="archiveGrid">
       <div class="archive-empty" id="archiveEmptyMsg">Aún no hay proyecciones guardadas</div>
@@ -450,20 +624,35 @@
 (function(){
   "use strict";
 
+  /* =====================================================================
+     SECCIÓN 1 — Reproductor de video de YouTube (con fallback robusto)
+     ===================================================================== */
+
   const STORAGE_KEY = "salaPrivada.historial";
   const MAX_HISTORY = 3;
+  const API_TIMEOUT_MS = 2500; // si la API oficial no responde a tiempo, usamos iframe plano
 
-  const urlInput     = document.getElementById('urlInput');
-  const loadBtn       = document.getElementById('loadBtn');
-  const feedback       = document.getElementById('feedback');
-  const screenEmpty   = document.getElementById('screenEmpty');
-  const archiveGrid   = document.getElementById('archiveGrid');
-  const archiveEmptyMsg = document.getElementById('archiveEmptyMsg');
-  const clearHistoryBtn = document.getElementById('clearHistory');
+  const urlInput        = document.getElementById('urlInput');
+  const loadBtn          = document.getElementById('loadBtn');
+  const feedback          = document.getElementById('feedback');
+  const screenEmpty      = document.getElementById('screenEmpty');
+  const screenInner      = document.getElementById('screenInner');
+  const playerMount      = document.getElementById('player');
+  const archiveGrid      = document.getElementById('archiveGrid');
+  const archiveEmptyMsg  = document.getElementById('archiveEmptyMsg');
+  const clearHistoryBtn  = document.getElementById('clearHistory');
 
-  let player = null;
-  let apiReady = false;
-  let pendingVideoId = null;
+  let ytPlayer = null;          // instancia del YT.Player oficial, si llega a inicializarse
+  let apiReady = false;         // true solo si la API oficial respondió a tiempo
+  let apiTimedOut = false;      // true si ya decidimos usar el modo fallback
+  let pendingVideoId = null;    // video en cola si el usuario pidió cargar antes de saber qué modo usar
+  let currentMode = null;       // 'api' | 'fallback'
+  let apiTimeoutHandle = null;
+
+  function showFeedback(msg, isNotice){
+    feedback.textContent = msg || '';
+    feedback.classList.toggle('is-notice', !!isNotice);
+  }
 
   /* ---------- Extracción del ID de video ---------- */
   function extractVideoId(raw){
@@ -477,7 +666,6 @@
 
     // Caso 2: intentar parsear como URL
     try{
-      // Si no tiene protocolo, lo añadimos para que URL() no falle
       const withProtocol = /^https?:\/\//i.test(input) ? input : 'https://' + input;
       const url = new URL(withProtocol);
       const host = url.hostname.replace(/^www\./, '');
@@ -488,12 +676,10 @@
       }
 
       if(host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com'){
-        // /watch?v=ID
         if(url.searchParams.has('v')){
           const id = url.searchParams.get('v');
           return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
         }
-        // /embed/ID o /shorts/ID o /live/ID
         const parts = url.pathname.split('/').filter(Boolean);
         if(parts.length >= 2 && ['embed','shorts','live'].includes(parts[0])){
           const id = parts[1];
@@ -507,49 +693,129 @@
     return null;
   }
 
-  /* ---------- Carga de la API de YouTube ---------- */
+  /* ---------- Carga de la API oficial (con vigilancia de timeout) ---------- */
   function loadYouTubeApi(){
-    const tag = document.createElement('script');
-    tag.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(tag);
+    try{
+      const tag = document.createElement('script');
+      tag.src = "https://www.youtube.com/iframe_api";
+      tag.onerror = function(){
+        // la propia carga del script falló (red bloqueada, dominio inaccesible, etc.)
+        activateFallbackMode();
+      };
+      document.head.appendChild(tag);
+    }catch(e){
+      activateFallbackMode();
+      return;
+    }
+
+    // Vigilante: si en API_TIMEOUT_MS no llegó onYouTubeIframeAPIReady, pasamos a fallback
+    apiTimeoutHandle = window.setTimeout(function(){
+      if(!apiReady){
+        activateFallbackMode();
+      }
+    }, API_TIMEOUT_MS);
   }
 
   window.onYouTubeIframeAPIReady = function(){
+    // si ya decidimos usar el fallback porque tardó demasiado, ignoramos esta llegada tardía
+    if(apiTimedOut) return;
+
     apiReady = true;
-    player = new YT.Player('player', {
-      height: '100%',
-      width: '100%',
-      videoId: '',
-      playerVars: {
-        rel: 0,
-        modestbranding: 1,
-        playsinline: 1
-      },
-      events: {
-        onReady: function(){
-          if(pendingVideoId){
-            playVideo(pendingVideoId);
-            pendingVideoId = null;
+    if(apiTimeoutHandle) clearTimeout(apiTimeoutHandle);
+
+    try{
+      ytPlayer = new YT.Player('player', {
+        height: '100%',
+        width: '100%',
+        videoId: '',
+        playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+        events: {
+          onReady: function(){
+            currentMode = 'api';
+            if(pendingVideoId){
+              renderApiVideo(pendingVideoId);
+              pendingVideoId = null;
+            }
+          },
+          onError: function(){
+            // la API cargó pero el reproductor en sí falló al inicializar el video:
+            // recurrimos también al iframe plano para no dejar al usuario sin nada
+            if(pendingVideoId){
+              renderFallbackIframe(pendingVideoId);
+              pendingVideoId = null;
+            }
           }
         }
-      }
-    });
+      });
+    }catch(e){
+      activateFallbackMode();
+    }
   };
 
+  function activateFallbackMode(){
+    if(apiTimedOut) return; // evitar activarlo dos veces
+    apiTimedOut = true;
+    currentMode = 'fallback';
+    if(apiTimeoutHandle) clearTimeout(apiTimeoutHandle);
+
+    if(pendingVideoId){
+      renderFallbackIframe(pendingVideoId);
+      pendingVideoId = null;
+    }
+  }
+
+  /* ---------- Render: modo API oficial ---------- */
+  function renderApiVideo(videoId){
+    screenEmpty.style.display = 'none';
+    playerMount.style.display = '';
+    if(ytPlayer && typeof ytPlayer.loadVideoById === 'function'){
+      ytPlayer.loadVideoById(videoId);
+    }
+  }
+
+  /* ---------- Render: modo fallback (iframe tradicional) ---------- */
+  function renderFallbackIframe(videoId){
+    screenEmpty.style.display = 'none';
+    playerMount.style.display = 'none';
+
+    // quitamos cualquier iframe de fallback previo antes de insertar el nuevo
+    const old = screenInner.querySelector('iframe.fallback-frame');
+    if(old) old.remove();
+
+    const iframe = document.createElement('iframe');
+    iframe.className = 'fallback-frame';
+    iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    iframe.title = 'Reproductor de YouTube';
+    iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('frameborder', '0');
+    screenInner.appendChild(iframe);
+  }
+
+  /* ---------- Despachador único: decide qué modo usar en cada momento ---------- */
   function playVideo(videoId){
-    if(!apiReady || !player){
-      pendingVideoId = videoId;
+    if(currentMode === 'api' && ytPlayer){
+      renderApiVideo(videoId);
       return;
     }
-    screenEmpty.style.display = 'none';
-    player.loadVideoById(videoId);
+    if(currentMode === 'fallback'){
+      renderFallbackIframe(videoId);
+      return;
+    }
+    // todavía no sabemos qué modo usar: lo dejamos en cola.
+    // El botón "funciona sí o sí": si la decisión tarda más de lo normal,
+    // forzamos el fallback de inmediato para no dejar al usuario esperando.
+    pendingVideoId = videoId;
+    showFeedback('Cargando proyección…', true);
+
+    window.setTimeout(function(){
+      if(pendingVideoId === videoId && currentMode === null){
+        activateFallbackMode();
+      }
+    }, 600);
   }
 
-  /* ---------- Manejo de envío ---------- */
-  function showFeedback(msg){
-    feedback.textContent = msg;
-  }
-
+  /* ---------- Manejo de envío del formulario de carga ---------- */
   function handleLoad(){
     const raw = urlInput.value;
     const videoId = extractVideoId(raw);
@@ -595,11 +861,8 @@
 
   function saveToHistory(videoId){
     let history = getHistory();
-    // quitar duplicados existentes del mismo id
     history = history.filter(item => item.id !== videoId);
-    // insertar al frente
     history.unshift({ id: videoId, ts: Date.now() });
-    // recortar a MAX_HISTORY
     history = history.slice(0, MAX_HISTORY);
     setHistory(history);
     renderHistory();
@@ -657,9 +920,116 @@
 
   clearHistoryBtn.addEventListener('click', clearHistory);
 
-  /* ---------- Arranque ---------- */
+  /* ---------- Arranque del bloque de video ---------- */
   renderHistory();
   loadYouTubeApi();
+
+
+  /* =====================================================================
+     SECCIÓN 2 — Fonoteca local (reproducción de audio desde el disco)
+     Nada de esto toca la red: el archivo se lee directamente del equipo
+     del usuario mediante el File API del navegador (URL.createObjectURL).
+     ===================================================================== */
+
+  const dropzone     = document.getElementById('dropzone');
+  const fileInput    = document.getElementById('fileInput');
+  const audioPlayer  = document.getElementById('audioPlayer');
+  const trackInfo    = document.getElementById('trackInfo');
+  const trackName    = document.getElementById('trackName');
+  const clearAudioBtn = document.getElementById('clearAudio');
+
+  let currentObjectUrl = null;
+
+  function formatSize(bytes){
+    if(bytes < 1024) return bytes + ' B';
+    if(bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  function loadLocalFile(file){
+    if(!file) return;
+
+    if(!file.type.startsWith('audio/')){
+      trackInfo.classList.add('is-empty');
+      trackName.textContent = 'Ese archivo no parece ser de audio. Probá con un .mp3, .wav, .ogg o .m4a';
+      return;
+    }
+
+    // liberamos el objeto anterior para no acumular memoria entre cambios de pista
+    if(currentObjectUrl){
+      URL.revokeObjectURL(currentObjectUrl);
+    }
+
+    currentObjectUrl = URL.createObjectURL(file);
+    audioPlayer.src = currentObjectUrl;
+    audioPlayer.load();
+
+    trackInfo.classList.remove('is-empty');
+    trackName.textContent = file.name + ' · ' + formatSize(file.size);
+
+    audioPlayer.play().catch(function(){
+      // algunos navegadores bloquean el autoplay sin interacción previa del usuario;
+      // como esta carga viene de una acción directa (click o drop), normalmente sí se permite,
+      // pero si falla dejamos los controles nativos listos para que el usuario le dé play manualmente
+    });
+  }
+
+  // Click / teclado en la zona para abrir el selector de archivos
+  dropzone.addEventListener('click', function(){
+    fileInput.click();
+  });
+  dropzone.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+
+  fileInput.addEventListener('change', function(){
+    if(fileInput.files && fileInput.files[0]){
+      loadLocalFile(fileInput.files[0]);
+    }
+  });
+
+  // Drag & drop
+  ['dragenter', 'dragover'].forEach(function(evtName){
+    dropzone.addEventListener(evtName, function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      dropzone.classList.add('is-dragover');
+    });
+  });
+
+  ['dragleave', 'dragend'].forEach(function(evtName){
+    dropzone.addEventListener(evtName, function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      dropzone.classList.remove('is-dragover');
+    });
+  });
+
+  dropzone.addEventListener('drop', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    dropzone.classList.remove('is-dragover');
+
+    const files = e.dataTransfer && e.dataTransfer.files;
+    if(files && files[0]){
+      loadLocalFile(files[0]);
+    }
+  });
+
+  clearAudioBtn.addEventListener('click', function(){
+    if(currentObjectUrl){
+      URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl = null;
+    }
+    audioPlayer.removeAttribute('src');
+    audioPlayer.load();
+    fileInput.value = '';
+    trackInfo.classList.add('is-empty');
+    trackName.textContent = 'Ninguna pista cargada todavía';
+  });
 
 })();
 </script>
