@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyección — Sala Privada</title>
+<style>
+  :root{
+    --void: #0a0908;
+    --obsidian: #14110f;
+    --charcoal: #1c1815;
+    --iron: #2a2521;
+    --silver: #9b958c;
+    --bone: #e8e2d6;
+    --ember: #8a3a2e;
+    --ember-bright: #b8503f;
+    --gold-dim: #8c7a4f;
+    --gold-bright: #c9ad6f;
+    --line: rgba(201, 173, 111, 0.12);
+    --shadow-deep: 0 20px 60px -10px rgba(0,0,0,0.7);
+    --shadow-soft: 0 8px 24px -8px rgba(0,0,0,0.5);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html, body{
+    min-height:100vh;
+    background: var(--void);
+    color: var(--bone);
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    overflow-x:hidden;
+  }
+
+  body{
+    background-image:
+      radial-gradient(ellipse 800px 500px at 50% -10%, rgba(140, 58, 46, 0.08), transparent),
+      radial-gradient(ellipse 600px 400px at 90% 90%, rgba(201, 173, 111, 0.04), transparent);
+    background-attachment: fixed;
+  }
+
+  /* textura sutil de grano */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:1;
+  }
+
+  .stage{
+    position:relative;
+    z-index:2;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+
+  /* ---------- Encabezado ---------- */
+  .marquee{
+    text-align:center;
+    margin-bottom: 48px;
+  }
+
+  .marquee .eyebrow{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 14px;
+  }
+
+  .marquee h1{
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--bone);
+    line-height: 1.15;
+  }
+
+  .marquee h1 em{
+    font-style: italic;
+    color: var(--gold-bright);
+  }
+
+  .marquee .sub{
+    margin-top: 12px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13.5px;
+    color: var(--silver);
+    letter-spacing: 0.01em;
+  }
+
+  /* ---------- Panel de carga (taquilla) ---------- */
+  .ticket-booth{
+    display:flex;
+    gap: 12px;
+    background: linear-gradient(180deg, var(--charcoal), var(--obsidian));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,0.03);
+    margin-bottom: 16px;
+  }
+
+  .ticket-booth input{
+    flex: 1;
+    background: var(--void);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 9px;
+    padding: 16px 18px;
+    color: var(--bone);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14.5px;
+    letter-spacing: 0.01em;
+    outline: none;
+    transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+
+  .ticket-booth input::placeholder{
+    color: #5c574e;
+  }
+
+  .ticket-booth input:focus{
+    border-color: var(--gold-dim);
+    box-shadow: 0 0 0 3px rgba(201, 173, 111, 0.08);
+  }
+
+  .ticket-booth input.invalid{
+    border-color: var(--ember-bright);
+    box-shadow: 0 0 0 3px rgba(184, 80, 63, 0.12);
+  }
+
+  .btn-load{
+    flex-shrink: 0;
+    background: linear-gradient(160deg, var(--ember-bright), var(--ember) 70%);
+    color: #f3ece2;
+    border: 1px solid rgba(0,0,0,0.2);
+    border-radius: 9px;
+    padding: 0 28px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), filter 0.25s var(--ease);
+    box-shadow: 0 6px 18px -4px rgba(138, 58, 46, 0.5);
+  }
+
+  .btn-load:hover{
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow: 0 10px 24px -6px rgba(138, 58, 46, 0.6);
+  }
+
+  .btn-load:active{
+    transform: translateY(0px) scale(0.98);
+  }
+
+  .feedback{
+    min-height: 18px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12.5px;
+    color: var(--ember-bright);
+    letter-spacing: 0.02em;
+    padding-left: 4px;
+    margin-bottom: 28px;
+    transition: opacity 0.3s var(--ease);
+  }
+
+  /* ---------- Marco de proyección ---------- */
+  .screen-frame{
+    position: relative;
+    border-radius: 18px;
+    padding: 14px;
+    background: linear-gradient(165deg, #232019, #161310 60%);
+    border: 1px solid var(--line);
+    box-shadow:
+      var(--shadow-deep),
+      inset 0 1px 0 rgba(255,255,255,0.04),
+      inset 0 0 40px rgba(0,0,0,0.4);
+  }
+
+  .screen-frame::before{
+    content:"";
+    position:absolute;
+    inset: 0;
+    border-radius: 18px;
+    background: linear-gradient(120deg, rgba(201,173,111,0.18), transparent 35%, transparent 65%, rgba(138,58,46,0.15));
+    opacity: 0.6;
+    pointer-events:none;
+    mix-blend-mode: overlay;
+  }
+
+  .screen-inner{
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #050504;
+  }
+
+  .screen-inner iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+  }
+
+  .screen-empty{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap: 14px;
+    color: #4a453d;
+  }
+
+  .screen-empty .glyph{
+    width: 52px; height: 52px;
+    border: 1.5px solid #3a352d;
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .screen-empty .glyph svg{ width:18px; height:18px; fill:#5c574e; }
+
+  .screen-empty p{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4a453d;
+  }
+
+  /* ---------- Historial (el archivo) ---------- */
+  .archive{
+    margin-top: 44px;
+  }
+
+  .archive-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom: 16px;
+    padding: 0 2px;
+  }
+
+  .archive-head h2{
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .archive-head .clear-link{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--silver);
+    background:none;
+    border:none;
+    cursor:pointer;
+    opacity: 0.7;
+    transition: opacity 0.25s var(--ease), color 0.25s var(--ease);
+  }
+
+  .archive-head .clear-link:hover{
+    opacity: 1;
+    color: var(--ember-bright);
+  }
+
+  .archive-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .archive-empty{
+    grid-column: 1 / -1;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 28px;
+    text-align:center;
+    color: #5c574e;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+  }
+
+  .reel{
+    background: linear-gradient(180deg, var(--charcoal), var(--obsidian));
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .reel:hover{
+    transform: translateY(-3px);
+    border-color: var(--gold-dim);
+    box-shadow: 0 14px 30px -10px rgba(0,0,0,0.6);
+  }
+
+  .reel .thumb{
+    position:relative;
+    width:100%;
+    aspect-ratio: 16/9;
+    background: #050504;
+    overflow:hidden;
+  }
+
+  .reel .thumb img{
+    width:100%; height:100%;
+    object-fit: cover;
+    display:block;
+    filter: saturate(0.85) brightness(0.9);
+    transition: filter 0.3s var(--ease), transform 0.4s var(--ease);
+  }
+
+  .reel:hover .thumb img{
+    filter: saturate(1) brightness(1);
+    transform: scale(1.04);
+  }
+
+  .reel .thumb .play-mark{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.55));
+    opacity: 0;
+    transition: opacity 0.3s var(--ease);
+  }
+
+  .reel:hover .thumb .play-mark{ opacity:1; }
+
+  .reel .thumb .play-mark svg{
+    width: 30px; height:30px;
+    fill: var(--gold-bright);
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
+  }
+
+  .reel .meta{
+    padding: 10px 12px 12px;
+  }
+
+  .reel .meta .idline{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: #6a655b;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Footer ---------- */
+  .colophon{
+    text-align:center;
+    margin-top: 56px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #4a453d;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width: 640px){
+    .stage{ padding: 36px 16px 60px; }
+    .ticket-booth{ flex-direction:column; }
+    .btn-load{ padding: 14px; }
+    .archive-grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 400px){
+    .archive-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* foco visible accesible */
+  input:focus-visible, button:focus-visible, .reel:focus-visible{
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <header class="marquee">
+    <div class="eyebrow">Sala privada · Sesión local</div>
+    <h1>Tu propia <em>proyección</em></h1>
+    <p class="sub">Pega un enlace o un ID de YouTube para comenzar</p>
+  </header>
+
+  <div class="ticket-booth">
+    <input
+      type="text"
+      id="urlInput"
+      placeholder="https://www.youtube.com/watch?v=… o solo el ID"
+      autocomplete="off"
+      spellcheck="false"
+    >
+    <button class="btn-load" id="loadBtn">Cargar</button>
+  </div>
+  <div class="feedback" id="feedback"></div>
+
+  <div class="screen-frame">
+    <div class="screen-inner" id="screenInner">
+      <div class="screen-empty" id="screenEmpty">
+        <div class="glyph">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <p>Esperando proyección</p>
+      </div>
+      <div id="player"></div>
+    </div>
+  </div>
+
+  <section class="archive">
+    <div class="archive-head">
+      <h2>Archivo reciente</h2>
+      <button class="clear-link" id="clearHistory">Vaciar archivo</button>
+    </div>
+    <div class="archive-grid" id="archiveGrid">
+      <div class="archive-empty" id="archiveEmptyMsg">Aún no hay proyecciones guardadas</div>
+    </div>
+  </section>
+
+  <p class="colophon">Reproducción vía YouTube IFrame API · Almacenamiento local</p>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const STORAGE_KEY = "salaPrivada.historial";
+  const MAX_HISTORY = 3;
+
+  const urlInput     = document.getElementById('urlInput');
+  const loadBtn       = document.getElementById('loadBtn');
+  const feedback       = document.getElementById('feedback');
+  const screenEmpty   = document.getElementById('screenEmpty');
+  const archiveGrid   = document.getElementById('archiveGrid');
+  const archiveEmptyMsg = document.getElementById('archiveEmptyMsg');
+  const clearHistoryBtn = document.getElementById('clearHistory');
+
+  let player = null;
+  let apiReady = false;
+  let pendingVideoId = null;
+
+  /* ---------- Extracción del ID de video ---------- */
+  function extractVideoId(raw){
+    if(!raw) return null;
+    const input = raw.trim();
+
+    // Caso 1: ya es un ID puro (11 caracteres alfanuméricos + _ -)
+    if(/^[a-zA-Z0-9_-]{11}$/.test(input)){
+      return input;
+    }
+
+    // Caso 2: intentar parsear como URL
+    try{
+      // Si no tiene protocolo, lo añadimos para que URL() no falle
+      const withProtocol = /^https?:\/\//i.test(input) ? input : 'https://' + input;
+      const url = new URL(withProtocol);
+      const host = url.hostname.replace(/^www\./, '');
+
+      if(host === 'youtu.be'){
+        const id = url.pathname.split('/').filter(Boolean)[0];
+        return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+      }
+
+      if(host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com'){
+        // /watch?v=ID
+        if(url.searchParams.has('v')){
+          const id = url.searchParams.get('v');
+          return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+        }
+        // /embed/ID o /shorts/ID o /live/ID
+        const parts = url.pathname.split('/').filter(Boolean);
+        if(parts.length >= 2 && ['embed','shorts','live'].includes(parts[0])){
+          const id = parts[1];
+          return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+        }
+      }
+    }catch(e){
+      // no era una URL válida
+    }
+
+    return null;
+  }
+
+  /* ---------- Carga de la API de YouTube ---------- */
+  function loadYouTubeApi(){
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  }
+
+  window.onYouTubeIframeAPIReady = function(){
+    apiReady = true;
+    player = new YT.Player('player', {
+      height: '100%',
+      width: '100%',
+      videoId: '',
+      playerVars: {
+        rel: 0,
+        modestbranding: 1,
+        playsinline: 1
+      },
+      events: {
+        onReady: function(){
+          if(pendingVideoId){
+            playVideo(pendingVideoId);
+            pendingVideoId = null;
+          }
+        }
+      }
+    });
+  };
+
+  function playVideo(videoId){
+    if(!apiReady || !player){
+      pendingVideoId = videoId;
+      return;
+    }
+    screenEmpty.style.display = 'none';
+    player.loadVideoById(videoId);
+  }
+
+  /* ---------- Manejo de envío ---------- */
+  function showFeedback(msg){
+    feedback.textContent = msg;
+  }
+
+  function handleLoad(){
+    const raw = urlInput.value;
+    const videoId = extractVideoId(raw);
+
+    if(!videoId){
+      urlInput.classList.add('invalid');
+      showFeedback(raw.trim() ? 'No reconozco ese enlace. Probá con la URL completa o el ID de 11 caracteres.' : 'Pegá un enlace o un ID para cargar la proyección.');
+      return;
+    }
+
+    urlInput.classList.remove('invalid');
+    showFeedback('');
+    playVideo(videoId);
+    saveToHistory(videoId);
+  }
+
+  loadBtn.addEventListener('click', handleLoad);
+  urlInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter') handleLoad();
+  });
+  urlInput.addEventListener('input', function(){
+    urlInput.classList.remove('invalid');
+  });
+
+  /* ---------- Historial en LocalStorage ---------- */
+  function getHistory(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    }catch(e){
+      return [];
+    }
+  }
+
+  function setHistory(list){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }catch(e){
+      // almacenamiento no disponible (modo privado, cuota llena, etc.) — fallamos en silencio
+    }
+  }
+
+  function saveToHistory(videoId){
+    let history = getHistory();
+    // quitar duplicados existentes del mismo id
+    history = history.filter(item => item.id !== videoId);
+    // insertar al frente
+    history.unshift({ id: videoId, ts: Date.now() });
+    // recortar a MAX_HISTORY
+    history = history.slice(0, MAX_HISTORY);
+    setHistory(history);
+    renderHistory();
+  }
+
+  function clearHistory(){
+    setHistory([]);
+    renderHistory();
+  }
+
+  function renderHistory(){
+    const history = getHistory();
+    archiveGrid.innerHTML = '';
+
+    if(history.length === 0){
+      archiveGrid.appendChild(archiveEmptyMsg);
+      return;
+    }
+
+    history.forEach(function(item){
+      const reel = document.createElement('div');
+      reel.className = 'reel';
+      reel.tabIndex = 0;
+      reel.setAttribute('role', 'button');
+      reel.setAttribute('aria-label', 'Reproducir video guardado ' + item.id);
+
+      reel.innerHTML =
+        '<div class="thumb">' +
+          '<img src="https://i.ytimg.com/vi/' + item.id + '/hqdefault.jpg" alt="" loading="lazy">' +
+          '<div class="play-mark"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>' +
+        '</div>' +
+        '<div class="meta">' +
+          '<div class="idline">' + item.id + '</div>' +
+        '</div>';
+
+      function activate(){
+        urlInput.value = item.id;
+        urlInput.classList.remove('invalid');
+        showFeedback('');
+        playVideo(item.id);
+        saveToHistory(item.id);
+      }
+
+      reel.addEventListener('click', activate);
+      reel.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          activate();
+        }
+      });
+
+      archiveGrid.appendChild(reel);
+    });
+  }
+
+  clearHistoryBtn.addEventListener('click', clearHistory);
+
+  /* ---------- Arranque ---------- */
+  renderHistory();
+  loadYouTubeApi();
+
+})();
+</script>
+
+</body>
+</html>
